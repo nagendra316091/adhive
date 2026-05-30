@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage/
+.vscode/
+.idea/
+
+# Dev-uploaded files (cloudinary handles uploads in prod)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
