@@ -63,7 +63,7 @@ export default function NewBriefPage() {
         title: form.title.trim(),
         brief: form.brief.trim(),
         industry: form.industry,
-        budget: { min, max, currency: 'USD' },
+        budget: { min, max, currency: 'INR' },
         deadline: form.deadline || undefined,
         deliverables,
         visibility: form.visibility,
@@ -131,11 +131,11 @@ export default function NewBriefPage() {
               <option value="private">Private — invited creators only</option>
             </select>
           </Field>
-          <Field label="Budget min (USD)">
-            <input type="number" step="50" min="0" value={form.budgetMin} onChange={setField('budgetMin')} className="input" />
+          <Field label="Budget min (INR ₹)">
+            <input type="number" step="500" min="0" value={form.budgetMin} onChange={setField('budgetMin')} className="input" />
           </Field>
-          <Field label="Budget max (USD)">
-            <input type="number" step="50" min="0" value={form.budgetMax} onChange={setField('budgetMax')} className="input" />
+          <Field label="Budget max (INR ₹)">
+            <input type="number" step="500" min="0" value={form.budgetMax} onChange={setField('budgetMax')} className="input" />
           </Field>
           <Field label="Deadline (optional)">
             <input type="date" value={form.deadline} onChange={setField('deadline')} className="input" />

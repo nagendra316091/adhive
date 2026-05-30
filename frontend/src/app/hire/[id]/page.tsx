@@ -477,7 +477,7 @@ function ProposalForm({
       await api.post(`/hire/briefs/${briefId}/proposals`, {
         message,
         totalPrice,
-        currency: 'USD',
+        currency: 'INR',
         estimatedDays: Number(estimatedDays),
         milestones: milestones.map((m) => ({
           title: m.title,
@@ -547,7 +547,7 @@ function ProposalForm({
               />
               <div className="grid grid-cols-2 gap-2">
                 <label className="block">
-                  <div className="text-xs muted mb-1">Amount (USD)</div>
+                  <div className="text-xs muted mb-1">Amount (INR ₹)</div>
                   <input type="number" step="50" min="0" value={m.amount}
                     onChange={(e) => updateMilestone(i, 'amount', e.target.value)} className="input" />
                 </label>

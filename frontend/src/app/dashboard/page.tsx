@@ -13,7 +13,7 @@ import { useAuth } from '@/store/auth';
 import { BuyerDashboard } from '@/components/dashboard/BuyerDashboard';
 import { CreatorDashboard } from '@/components/dashboard/CreatorDashboard';
 import { PayoutsPanel } from '@/components/dashboard/PayoutsPanel';
-import { ShoppingBag, Activity, Loader2 } from 'lucide-react';
+import { ShoppingBag, Activity, Loader2, UserCog, ArrowRight } from 'lucide-react';
 
 export default function DashboardPage() {
   return (
@@ -50,8 +50,41 @@ function Inner() {
   return (
     <>
       <ViewSwitcher activeView={view} />
+      <ProfileCompletionBanner user={user} />
       {view === 'creator' ? <CreatorDashboard user={user} /> : <BuyerDashboard user={user} />}
     </>
+  );
+}
+
+// Surfaces a banner if mandatory profile fields are unfilled — the same set
+// used by /dashboard/settings (avatar, headline, bio, country).
+function ProfileCompletionBanner({ user }: { user: any }) {
+  const missing: string[] = [];
+  if (!user.avatar)                      missing.push('photo');
+  if (!user.headline)                    missing.push('headline');
+  if (!user.bio || user.bio.length < 30) missing.push('bio');
+  if (!user.country)                     missing.push('country');
+  if (missing.length === 0) return null;
+
+  return (
+    <div className="container max-w-6xl pt-4">
+      <Link
+        href="/dashboard/settings"
+        className="card p-4 flex items-center gap-3 bg-gradient-to-br from-amber-500/5 to-brand-500/5 border-amber-500/30 hover:shadow-md transition"
+      >
+        <div className="h-10 w-10 rounded-full bg-amber-500/20 grid place-items-center shrink-0">
+          <UserCog size={18} className="text-amber-600" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="text-sm font-semibold">Complete your profile</div>
+          <div className="text-xs muted">
+            Missing: <span className="text-[rgb(var(--fg))]">{missing.join(' · ')}</span>.
+            Buyers trust complete profiles 3× more, and you need this to get verified.
+          </div>
+        </div>
+        <ArrowRight size={16} className="text-brand-500 shrink-0" />
+      </Link>
+    </div>
   );
 }
 

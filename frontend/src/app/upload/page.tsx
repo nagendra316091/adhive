@@ -85,7 +85,7 @@ export default function UploadPage() {
               {LICENSES.map((l) => <option key={l}>{l}</option>)}
             </select>
           </Field>
-          <Field label="Price (USD)">
+          <Field label="Price (INR ₹)">
             <input className="input" type="number" step="0.01" min="0" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
           </Field>
           <Field label="Tags (comma-separated)">

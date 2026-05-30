@@ -54,14 +54,18 @@ exports.updatePackSchema = exports.createPackSchema.partial().extend({
   badge: z.enum(['Bestseller', 'Trending', 'New', '']).optional(),
 });
 
+const blank = (v) => (v === '' || v === null || v === undefined ? undefined : v);
+const optNum = z.preprocess(blank, z.coerce.number().optional());
+const optStr = z.preprocess(blank, z.string().optional());
+
 exports.listPacksSchema = z.object({
-  q: z.string().optional(),
-  industry: industry.optional(),
-  minPrice: z.coerce.number().optional(),
-  maxPrice: z.coerce.number().optional(),
-  rating: z.coerce.number().min(0).max(5).optional(),
-  creator: z.string().optional(),
-  sort: z.enum(['newest', 'trending', 'top-rated', 'price-asc', 'price-desc', 'best-selling']).optional(),
+  q: optStr,
+  industry: z.preprocess(blank, industry.optional()),
+  minPrice: optNum,
+  maxPrice: optNum,
+  rating: z.preprocess(blank, z.coerce.number().min(0).max(5).optional()),
+  creator: optStr,
+  sort: z.preprocess(blank, z.enum(['newest', 'trending', 'top-rated', 'price-asc', 'price-desc', 'best-selling']).optional()),
   page: z.coerce.number().min(1).default(1),
   limit: z.coerce.number().min(1).max(60).default(20),
 });

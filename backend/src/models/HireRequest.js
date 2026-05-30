@@ -7,7 +7,7 @@ const hireRequestSchema = new mongoose.Schema(
     projectTitle: { type: String, required: true },
     brief: { type: String, required: true, maxlength: 5000 },
     budget: { type: Number, required: true }, // cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     deadline: Date,
     status: {
       type: String,

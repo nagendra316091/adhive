@@ -70,7 +70,7 @@ const aiPromptSchema = new mongoose.Schema(
 
     // Pricing
     price: { type: Number, required: true, min: 0 }, // USD cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     license: {
       type: String,
       enum: ['personal', 'commercial', 'extended'],

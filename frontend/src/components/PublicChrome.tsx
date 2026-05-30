@@ -21,7 +21,8 @@ export function PublicChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      {/* pt-16 reserves room for the fixed Navbar (h-16) above */}
+      <main className="flex-1 pt-16">{children}</main>
       <Footer />
     </>
   );

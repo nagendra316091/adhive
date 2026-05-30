@@ -9,7 +9,7 @@ const transactionSchema = new mongoose.Schema(
       required: true,
     },
     amount: { type: Number, required: true }, // cents, signed
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     provider: { type: String, enum: ['stripe', 'razorpay', 'internal'], default: 'stripe' },
     providerRef: String,
     relatedAd: { type: mongoose.Schema.Types.ObjectId, ref: 'Ad' },

@@ -180,7 +180,7 @@ export default function UploadPackPage() {
                 {LICENSES.map((l) => <option key={l} value={l}>{l}</option>)}
               </select>
             </Field>
-            <Field label="Price (USD)">
+            <Field label="Price (INR ₹)">
               <input
                 type="number" step="0.50" min="0"
                 value={form.price} onChange={setField('price')}

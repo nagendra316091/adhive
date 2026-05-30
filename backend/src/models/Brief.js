@@ -39,7 +39,7 @@ const briefSchema = new mongoose.Schema(
     budget: {
       min: { type: Number, required: true, min: 0 }, // cents
       max: { type: Number, required: true, min: 0 }, // cents
-      currency: { type: String, default: 'USD' },
+      currency: { type: String, default: 'INR' },
     },
     deadline: Date,
     deliverables: { type: [deliverableSchema], default: [] },

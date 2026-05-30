@@ -26,7 +26,9 @@ const userSchema = new mongoose.Schema(
     avatar: { type: String, default: '' },
     bio: { type: String, default: '', maxlength: 500 },
     headline: { type: String, default: '' },
-    location: { type: String, default: '' },
+    location: { type: String, default: '' }, // legacy free-form; superseded by city + country
+    city: { type: String, default: '', trim: true, maxlength: 80 },
+    pincode: { type: String, default: '', trim: true, maxlength: 12 },
     socials: socialSchema,
     skills: [{ type: String }],
     // creator monetization
@@ -42,7 +44,7 @@ const userSchema = new mongoose.Schema(
     payoutsEnabled: { type: Boolean, default: false },
     // ISO-3166 alpha-2 country code; drives which provider we route to
     country: { type: String, default: '', uppercase: true, maxlength: 2 },
-    payoutsCurrency: { type: String, default: 'USD' },
+    payoutsCurrency: { type: String, default: 'INR' },
     isVerified: { type: Boolean, default: false }, // premium creator verification
     emailVerified: { type: Boolean, default: false },
     emailVerifyToken: { type: String, select: false },

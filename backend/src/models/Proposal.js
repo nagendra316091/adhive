@@ -20,7 +20,7 @@ const proposalSchema = new mongoose.Schema(
     message: { type: String, required: true, maxlength: 5000 },
 
     totalPrice: { type: Number, required: true, min: 0 }, // cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     estimatedDays: { type: Number, required: true, min: 1 },
 
     // Milestone breakdown as proposed — buyer can see this before accepting.

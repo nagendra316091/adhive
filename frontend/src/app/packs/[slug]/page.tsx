@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, errorMessage } from '@/lib/api';
+import { formatCents } from '@/lib/utils';
 import { useAuth } from '@/store/auth';
 import { FadeIn, Reveal } from '@/components/Motion';
 import { GradientMesh } from '@/components/GenerativeArt';
@@ -278,8 +279,8 @@ export default function PackDetailPage() {
             <Reveal>
               <div className="card p-6">
                 <div className="font-display text-3xl font-bold">
-                  ${(pack.price / 100).toFixed(0)}
-                  <span className="text-sm muted font-sans font-normal ml-2">{pack.currency}</span>
+                  {formatCents(pack.price)}
+                  <span className="text-sm muted font-sans font-normal ml-2">INR</span>
                 </div>
 
                 {unlocked ? (
@@ -300,7 +301,7 @@ export default function PackDetailPage() {
                       <Loader2 size={16} className="animate-spin" />
                     ) : (
                       <>
-                        <Unlock size={16} /> Unlock for ${(pack.price / 100).toFixed(0)}
+                        <Unlock size={16} /> Unlock for {formatCents(pack.price)}
                       </>
                     )}
                   </button>

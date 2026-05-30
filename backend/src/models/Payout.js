@@ -7,7 +7,7 @@ const payoutSchema = new mongoose.Schema(
   {
     creator: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     amount: { type: Number, required: true, min: 0 }, // cents (creator's take, net of commission)
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     weekRange: {
       start: { type: Date, required: true },
       end: { type: Date, required: true },

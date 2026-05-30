@@ -17,7 +17,7 @@ const purchaseSchema = new mongoose.Schema(
 
     creator: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     pricePaid: { type: Number, required: true }, // cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     license: String,
     provider: { type: String, enum: ['stripe', 'razorpay', 'free', 'dev'], default: 'stripe' },
     providerSessionId: String,

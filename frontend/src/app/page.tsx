@@ -7,6 +7,7 @@ import {
 import { Section } from '@/components/Section';
 import { FadeIn, Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { GradientMesh } from '@/components/GenerativeArt';
+import { LiveMarketplaceTeaser } from '@/components/LiveMarketplaceTeaser';
 
 const TESTIMONIALS = [
   { name: 'Mia Tanaka', role: 'Founder, Solovera', quote: 'Bought a Midjourney prompt pack from AdHive AI and shipped a campaign in 48 hours. The quality is wild.' },
@@ -92,6 +93,9 @@ export default function HomePage() {
           ))}
         </Stagger>
       </Section>
+
+      {/* LIVE MARKETPLACE — real prompts, packs, creators from the API */}
+      <LiveMarketplaceTeaser />
 
       {/* THREE CORE PRODUCTS */}
       <Section title="Three ways to buy" subtitle="From a single prompt to a finished campaign — pick the depth you need.">

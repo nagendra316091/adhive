@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { Section } from '@/components/Section';
 import type { Plan } from '@/types';
 import { Loader2 } from 'lucide-react';
+import { formatCents } from '@/lib/utils';
 
 export default function PricingPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
@@ -39,7 +40,7 @@ export default function PricingPage() {
             {p.id === 'pro' && <span className="absolute -top-3 left-6 chip bg-brand-500 text-white">Most popular</span>}
             <h3 className="font-semibold text-lg">{p.name}</h3>
             <div className="mt-3 mb-5">
-              <span className="text-4xl font-display font-bold">${(p.price / 100).toFixed(0)}</span>
+              <span className="text-4xl font-display font-bold">{formatCents(p.price)}</span>
               <span className="muted text-sm">/mo</span>
             </div>
             <ul className="space-y-2 text-sm">

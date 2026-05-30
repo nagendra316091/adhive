@@ -1341,7 +1341,7 @@ export function TransactionsPanel() {
         t.user?.email || '',
         t.kind || '',
         (t.amount / 100).toFixed(2),
-        t.currency || 'USD',
+        t.currency || 'INR',
         t.provider || '',
         t.providerRef || '',
         (t.description || '').replace(/,/g, ';'),

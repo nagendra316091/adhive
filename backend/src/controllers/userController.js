@@ -23,9 +23,19 @@ exports.getPublicProfile = asyncHandler(async (req, res) => {
 });
 
 exports.updateMe = asyncHandler(async (req, res) => {
-  const fields = ['name', 'bio', 'headline', 'location', 'socials', 'skills'];
+  const fields = ['name', 'bio', 'headline', 'location', 'city', 'pincode', 'country', 'phone', 'socials', 'skills'];
   const update = {};
   for (const f of fields) if (req.body[f] !== undefined) update[f] = req.body[f];
+  // Skills may arrive as a comma-separated string via multipart form
+  if (typeof update.skills === 'string') {
+    update.skills = update.skills.split(',').map((s) => s.trim()).filter(Boolean);
+  }
+  // Socials may arrive as JSON string in multipart form
+  if (typeof update.socials === 'string') {
+    try { update.socials = JSON.parse(update.socials); } catch { /* ignore */ }
+  }
+  // Normalize country to uppercase 2-letter ISO
+  if (update.country) update.country = String(update.country).toUpperCase().slice(0, 2);
   if (req.file) update.avatar = req.file.path;
   const user = await User.findByIdAndUpdate(req.user._id, update, { new: true });
   res.json({ user: user.toPublicJSON() });
@@ -74,7 +84,13 @@ exports.creatorAnalytics = asyncHandler(async (req, res) => {
 
 exports.listCreators = asyncHandler(async (req, res) => {
   const limit = Math.min(Number(req.query.limit) || 12, 60);
-  const creators = await User.find({ role: 'user', isBanned: { $ne: true } })
+  const filter = { role: 'user', isBanned: { $ne: true } };
+  // Optional ?q= search for global typeahead (case-insensitive name/headline match)
+  if (req.query.q) {
+    const re = new RegExp(req.query.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    filter.$or = [{ name: re }, { headline: re }];
+  }
+  const creators = await User.find(filter)
     .sort({ avgRating: -1, followersCount: -1 })
     .limit(limit)
     .select('name avatar bio headline isVerified avgRating followersCount role');

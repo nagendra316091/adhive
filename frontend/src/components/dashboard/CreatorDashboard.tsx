@@ -213,7 +213,7 @@ export function CreatorDashboard({ user }: { user: User }) {
                             </td>
                             <td className="p-3 text-xs muted capitalize">{item._kind}</td>
                             <td className="p-3 text-right font-display font-bold" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                              ${(item.price / 100).toFixed(0)}
+                              {formatCents(item.price)}
                             </td>
                             <td className="p-3 text-right muted" style={{ fontVariantNumeric: 'tabular-nums' }}>
                               {item.sales ?? item.purchases ?? 0}

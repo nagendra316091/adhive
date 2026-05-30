@@ -7,8 +7,8 @@ export function Section({
   className,
   cta,
 }: {
-  title?: string;
-  subtitle?: string;
+  title?: React.ReactNode;
+  subtitle?: React.ReactNode;
   cta?: React.ReactNode;
   children: React.ReactNode;
   className?: string;

@@ -26,10 +26,14 @@ exports.listAds = asyncHandler(async (req, res) => {
   if (type) filter.type = type;
   if (creator) filter.creator = creator;
   if (rating) filter.avgRating = { $gte: rating };
-  if (minPrice !== undefined || maxPrice !== undefined) {
+  // Empty-string price params (e.g. ?minPrice=) must be ignored, not treated
+  // as a literal '' against the numeric `price` field (which matches nothing).
+  const minP = minPrice !== undefined && minPrice !== '' ? Number(minPrice) : undefined;
+  const maxP = maxPrice !== undefined && maxPrice !== '' ? Number(maxPrice) : undefined;
+  if (Number.isFinite(minP) || Number.isFinite(maxP)) {
     filter.price = {};
-    if (minPrice !== undefined) filter.price.$gte = minPrice;
-    if (maxPrice !== undefined) filter.price.$lte = maxPrice;
+    if (Number.isFinite(minP)) filter.price.$gte = minP;
+    if (Number.isFinite(maxP)) filter.price.$lte = maxP;
   }
 
   const sortMap = {

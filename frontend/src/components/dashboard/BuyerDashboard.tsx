@@ -183,7 +183,7 @@ export function BuyerDashboard({ user }: { user: User }) {
                     <Link href={`/prompts/${t.slug}`} className="flex items-center gap-2 text-sm hover:bg-black/[0.03] dark:hover:bg-white/[0.03] -mx-2 px-2 py-1.5 rounded transition">
                       <span className="text-[10px] px-1.5 py-0.5 rounded bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white capitalize">{t.tool}</span>
                       <span className="flex-1 truncate">{t.title}</span>
-                      <span className="text-xs muted font-display font-bold">${(t.price / 100).toFixed(0)}</span>
+                      <span className="text-xs muted font-display font-bold">{formatCents(t.price)}</span>
                     </Link>
                   </li>
                 ))}

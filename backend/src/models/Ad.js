@@ -50,7 +50,7 @@ const adSchema = new mongoose.Schema(
     blurredPreview: { type: String, default: '' }, // locked preview shown to non-buyers
     assets: [assetSchema], // gated; only delivered to buyers/subscribers
     price: { type: Number, required: true, min: 0 }, // USD cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     license: {
       type: String,
       enum: ['personal', 'commercial', 'extended', 'exclusive'],

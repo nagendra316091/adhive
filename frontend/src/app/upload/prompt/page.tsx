@@ -207,7 +207,7 @@ export default function UploadPromptPage() {
         </Field>
 
         <div className="grid md:grid-cols-3 gap-5">
-          <Field label="Price (USD)">
+          <Field label="Price (INR ₹)">
             <input
               type="number"
               step="0.50"

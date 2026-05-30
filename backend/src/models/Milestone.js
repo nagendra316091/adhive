@@ -33,7 +33,7 @@ const milestoneSchema = new mongoose.Schema(
     title: { type: String, required: true, maxlength: 140 },
     description: { type: String, maxlength: 2000 },
     amount: { type: Number, required: true, min: 0 }, // cents
-    currency: { type: String, default: 'USD' },
+    currency: { type: String, default: 'INR' },
     daysAfterStart: { type: Number, default: 0 },
 
     status: {

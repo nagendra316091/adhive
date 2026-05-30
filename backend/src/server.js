@@ -31,6 +31,7 @@ const messageRoutes = require('./routes/messageRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const searchRoutes = require('./routes/searchRoutes');
 const attachSocket = require('./socket');
 
 const app = express();
@@ -89,6 +90,7 @@ app.use('/api/messages', messageRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/search', searchRoutes);
 
 app.use((req, _res, next) => next(new ApiError(404, `Route ${req.originalUrl} not found`)));
 app.use(errorHandler);

@@ -9,7 +9,13 @@ export interface User {
   bio?: string;
   headline?: string;
   location?: string;
+  city?: string;
+  pincode?: string;
+  country?: string;
+  phone?: string;
+  phoneVerified?: boolean;
   isVerified?: boolean;
+  emailVerified?: boolean;
   followersCount?: number;
   followingCount?: number;
   totalEarnings?: number;

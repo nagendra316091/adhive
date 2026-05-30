@@ -7,7 +7,7 @@ import { api, errorMessage } from '@/lib/api';
 import { useAuth } from '@/store/auth';
 import toast from 'react-hot-toast';
 import { BadgeCheck, MessageCircle, Star, UserPlus } from 'lucide-react';
-import { formatCents } from '@/lib/utils';
+import { formatCents, formatLocation } from '@/lib/utils';
 
 export default function CreatorProfilePage() {
   const { id } = useParams<{ id: string }>();
@@ -58,7 +58,9 @@ export default function CreatorProfilePage() {
           <div className="flex flex-wrap gap-4 text-sm muted mt-3">
             <span className="flex items-center gap-1"><Star size={14} /> {u.avgRating?.toFixed(1) || '—'} ({u.ratingCount})</span>
             <span>{u.followersCount} followers</span>
-            {u.location && <span>📍 {u.location}</span>}
+            {formatLocation(u.city, u.country, u.location) && (
+              <span>📍 {formatLocation(u.city, u.country, u.location)}</span>
+            )}
           </div>
         </div>
         <div className="flex gap-2">
